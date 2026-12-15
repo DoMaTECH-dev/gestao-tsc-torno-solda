@@ -665,7 +665,7 @@ gravar(alteracoes)};}
   splash.addEventListener('click',function(e){ if(e.target===splash||e.target===video) fechar(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Enter') fechar(); });
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ fechar(); return; }
-  video.playbackRate=3;
+  video.playbackRate=1;
   var p=video.play(); if(p&&p.catch) p.catch(function(){});
   setTimeout(fechar,3000);
 })();
