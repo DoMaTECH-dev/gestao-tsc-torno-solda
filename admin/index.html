@@ -151,7 +151,7 @@ input:autofill{background:#262729!important;color:#eaebec!important}
 </style><style>
 #splash{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center;transition:opacity .6s ease}
 #splash.out{opacity:0;pointer-events:none}
-#splash video{width:min(92vw,92dvh);height:min(92vw,92dvh);object-fit:contain;background:#000}
+#splash video{width:100vw;height:100dvh;object-fit:cover;background:#000}
 @media(prefers-reduced-motion:reduce){#splash{transition:none}}
 </style></head><body><section id="loginScreen"><div class="loginBg" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
@@ -665,9 +665,9 @@ gravar(alteracoes)};}
   splash.addEventListener('click',function(e){ if(e.target===splash||e.target===video) fechar(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Enter') fechar(); });
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ fechar(); return; }
-  video.playbackRate=5;
+  video.playbackRate=3;
   var p=video.play(); if(p&&p.catch) p.catch(function(){});
-  setTimeout(fechar,2000);
+  setTimeout(fechar,3000);
 })();
 </script><script type="module">
 import('./nuvem.js').catch((e)=>{
