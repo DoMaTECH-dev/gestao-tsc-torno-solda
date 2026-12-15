@@ -152,8 +152,6 @@ input:autofill{background:#262729!important;color:#eaebec!important}
 #splash{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center;transition:opacity .6s ease}
 #splash.out{opacity:0;pointer-events:none}
 #splash video{width:min(92vw,92dvh);height:min(92vw,92dvh);object-fit:contain;background:#000}
-#splashSkip{position:absolute;right:18px;bottom:18px;background:#c81e2b;color:#fff;border:0;border-radius:99px;padding:11px 26px;font:700 15px system-ui;cursor:pointer;box-shadow:0 8px 24px #000a}
-#splashSkip:hover{background:#e02a38}
 @media(prefers-reduced-motion:reduce){#splash{transition:none}}
 </style></head><body><section id="loginScreen"><div class="loginBg" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
@@ -173,7 +171,6 @@ input:autofill{background:#262729!important;color:#eaebec!important}
 <div class="loginIdentity"><img data-tsc width="300" height="150" style="object-fit:contain" alt="TSC Serviços Industriais — Usinagem e Solda"><p>Usinagem e solda • Atendimento 24 horas</p></div>
 <div class="loginCard"><h1>TSC Torno e Solda Cirilo</h1><p>TSC Serviços Industriais • Gestão de oficina</p><h3 style="margin-top:28px">Acesse sua conta</h3><form id="loginForm" onsubmit="event.preventDefault()"><label>Usuário<input id="loginUser" autocomplete="username" placeholder="Digite seu usuário" required></label><label for="loginPass">Senha</label><div class="passwordRow"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Digite sua senha" required><button type="button" class="secondary" id="togglePass" aria-label="Mostrar senha">Mostrar</button></div><button class="primary" type="submit" id="entrar" disabled>Entrar no sistema</button><p id="loginError" class="loginError" role="alert">Conectando ao Firebase…</p></form><small>Acesso restrito ao administrador</small><div class="loginFooter">Desenvolvido por DoMa TECH • Copyright 2026 Todos os direitos reservados</div></div></div></section><section id="splash" role="dialog" aria-modal="true" aria-label="Abertura TSC Torno e Solda Cirilo">
 <video id="splashVideo" src="../logo-animada.mp4" poster="../logo.jpg" autoplay muted playsinline preload="auto"></video>
-<button type="button" id="splashSkip">Entrar</button>
 </section><div class="appBg" aria-hidden="true">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
 <defs>
@@ -665,12 +662,12 @@ gravar(alteracoes)};}
   window.mostrarIntro=function(){}; window.encerrarIntro=function(){};
   function fechar(){ if(done) return; done=true; splash.classList.add('out');
     setTimeout(function(){ splash.remove(); var u=document.getElementById('loginUser'); if(u) u.focus(); },650); }
-  document.getElementById('splashSkip').addEventListener('click',fechar);
   splash.addEventListener('click',function(e){ if(e.target===splash||e.target===video) fechar(); });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'||e.key==='Enter') fechar(); });
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ fechar(); return; }
+  video.playbackRate=5;
   var p=video.play(); if(p&&p.catch) p.catch(function(){});
-  setTimeout(fechar,3400);
+  setTimeout(fechar,2000);
 })();
 </script><script type="module">
 import('./nuvem.js').catch((e)=>{
