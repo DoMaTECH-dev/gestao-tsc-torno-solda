@@ -10,4 +10,4 @@ export const firebaseConfig = {
 
 // E-mail do dono criado no Firebase Authentication (login "admin" aponta para ele).
 // TODO: trocar pelo e-mail que o DroniDeV criar para o dono da TSC.
-export const ADMIN_EMAIL = 'TODO_ADMIN_EMAIL';
+export const ADMIN_EMAIL = 'domatech.dev@gmail.com';
