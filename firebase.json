@@ -1,0 +1,1 @@
+{"auth":{"providers":{"emailPassword":true}},"firestore":{"rules":"firestore.rules"},"hosting":{"headers":[{"headers":[{"key":"Cache-Control","value":"no-cache"}],"source":"**"}],"ignore":["firebase.json","firestore.rules","firebase-debug*.log",".git/**",".github/**",".firebase/**","**/.*","**/node_modules/**"],"public":"."}}

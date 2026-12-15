@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // TSC: por enquanto qualquer usuário autenticado (conta criada no Firebase Auth).
+    // Endurecer depois com claim próprio (ex.: tscAdmin) se houver mais contas.
+    function oficina() {
+      return request.auth != null;
+    }
+
+    match /registros/{key} {
+      allow read, delete: if oficina();
+      allow create, update: if oficina()
+        && request.resource.data.keys().hasOnly(['grupo', 'dados', 'versao'])
+        && request.resource.data.grupo in ['clientes', 'caminhoes', 'orcamentos', 'ordens',
+          'estoque', 'financeiro', 'funcionarios', 'agenda', 'config']
+        && request.resource.data.dados is map
+        && request.resource.data.dados.id.matches('[A-Za-z0-9_-]{1,128}')
+        && key == request.resource.data.grupo + '_' + request.resource.data.dados.id
+        && request.resource.data.versao is string;
+    }
+
+    // Serializa alterações de agenda e equipe que afetam a disponibilidade.
+    match /registros/controle_agenda {
+      allow create, update: if oficina()
+        && request.resource.data.keys().hasOnly(['versao'])
+        && request.resource.data.versao is string;
+    }
+  }
+}
