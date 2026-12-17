@@ -49,7 +49,7 @@ save(name){let a=document.createElement('a');a.href=this.output('bloburl');a.dow
 #syncStatus[data-state="wait"]{color:#ff98a1}
 body:not(.authenticated) #syncStatus{display:none}
 .cloudNote{font-size:13px;color:#f4818b}
-@media(max-width:740px){#loginScreen{padding:20px 16px}.loginWrap{grid-template-columns:minmax(0,340px);justify-content:center;gap:16px}.loginIdentity img{width:200px}.loginIdentity p{display:none}#loginScreen .loginCard{padding:20px}}
+@media(min-width:741px){.loginVideo{width:100%!important;max-width:560px!important}}@media(max-width:740px){#loginScreen{padding:20px 16px}.loginWrap{grid-template-columns:minmax(0,340px);justify-content:center;gap:16px}.loginIdentity img{width:200px}.loginIdentity p{display:none}#loginScreen .loginCard{padding:20px}}
 .appBg{display:none}
 body.authenticated .appBg{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}
 body.authenticated>.layout,body.authenticated>footer{position:relative;z-index:1}
@@ -168,7 +168,7 @@ input:autofill{background:#262729!important;color:#eaebec!important}
 <rect width="1200" height="800" fill="url(#loginVignette)"/>
 </svg>
 </div><div class="loginWrap">
-<div class="loginIdentity"><video src="../logo-animada.mp4" autoplay muted loop playsinline style="width:100vw;height:auto;max-width:none;object-fit:contain;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 60%,transparent 98%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 60%,transparent 98%)"></video><p>Usinagem e solda • Atendimento 24 horas</p></div>
+<div class="loginIdentity"><video src="../logo-animada.mp4" autoplay muted loop playsinline class="loginVideo" style="width:100vw;height:auto;max-width:none;object-fit:contain;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 60%,transparent 98%);mask-image:radial-gradient(ellipse 72% 72% at 50% 50%,#000 60%,transparent 98%)"></video><p>Usinagem e solda • Atendimento 24 horas</p></div>
 <div class="loginCard"><h1>TSC Torno e Solda Cirilo</h1><p>TSC Serviços Industriais • Gestão de oficina</p><h3 style="margin-top:28px">Acesse sua conta</h3><form id="loginForm" onsubmit="event.preventDefault()"><label>Usuário<input id="loginUser" autocomplete="username" placeholder="Digite seu usuário" required></label><label for="loginPass">Senha</label><div class="passwordRow"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Digite sua senha" required><button type="button" class="secondary" id="togglePass" aria-label="Mostrar senha">Mostrar</button></div><button class="primary" type="submit" id="entrar" disabled>Entrar no sistema</button><p id="loginError" class="loginError" role="alert">Conectando ao Firebase…</p></form><small>Acesso restrito ao administrador</small><div class="loginFooter">Desenvolvido por DoMa TECH • Copyright 2026 Todos os direitos reservados</div></div></div></section><section id="splash" role="dialog" aria-modal="true" aria-label="Abertura TSC Torno e Solda Cirilo">
 <video id="splashVideo" src="../logo-animada.mp4" poster="../logo.jpg" autoplay muted playsinline preload="auto"></video>
 </section><div class="appBg" aria-hidden="true">
