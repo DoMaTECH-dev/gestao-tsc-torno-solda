@@ -49,7 +49,7 @@ save(name){let a=document.createElement('a');a.href=this.output('bloburl');a.dow
 #syncStatus[data-state="wait"]{color:#ff98a1}
 body:not(.authenticated) #syncStatus{display:none}
 .cloudNote{font-size:13px;color:#f4818b}
-@media(min-width:741px){.loginVideo{width:100%!important;max-width:560px!important}}@media(max-width:740px){#loginScreen{padding:20px 16px}.loginWrap{grid-template-columns:minmax(0,340px);justify-content:center;gap:16px}.loginIdentity img{width:200px}.loginIdentity p{display:none}#loginScreen .loginCard{padding:20px}}
+@media(min-width:741px){.loginVideo{width:100%!important;max-width:480px!important}.loginWrap{width:min(1180px,100%)!important}.loginIdentity{text-align:left!important}.loginIdentity p{text-align:center;max-width:480px}}@media(max-width:740px){#loginScreen{padding:20px 16px}.loginWrap{grid-template-columns:minmax(0,340px);justify-content:center;gap:16px}.loginIdentity img{width:200px}.loginIdentity p{display:none}#loginScreen .loginCard{padding:20px}}
 .appBg{display:none}
 body.authenticated .appBg{display:block;position:fixed;inset:0;z-index:0;pointer-events:none}
 body.authenticated>.layout,body.authenticated>footer{position:relative;z-index:1}
